@@ -8,6 +8,7 @@ import CustomCursor from "@/components/ui/CustomCursor";
 import SiteNavigation from "@/components/landing/SiteNavigation";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Analytics from "@/components/monitoring/Analytics";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { ARRIVAL_BOOTSTRAP } from "@/lib/arrival-bootstrap";
 import { ProfileProvider } from "@/lib/engine/profile";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </SmoothScroll>
           </GsapProvider>
         </MotionProvider>
+        <VercelAnalytics />
       </body>
     </html>
   );
