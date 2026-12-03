@@ -10,6 +10,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import Analytics from "@/components/monitoring/Analytics";
 import { ARRIVAL_BOOTSTRAP } from "@/lib/arrival-bootstrap";
 import { ProfileProvider } from "@/lib/engine/profile";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </SmoothScroll>
           </GsapProvider>
         </MotionProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
