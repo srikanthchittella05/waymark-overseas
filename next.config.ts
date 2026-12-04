@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   distDir: process.env.WAYMARK_BUILD_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Phones and other machines on this LAN open the Mac by IP or Bonjour name.
   allowedDevOrigins: ["192.168.0.6", "cvss-macbook-air.local", "CVSs-MacBook-Air.local"],
   turbopack: {
