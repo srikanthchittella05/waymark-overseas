@@ -107,7 +107,7 @@ export const stepWriteSchema = z.object({
 export const resetPlanSchema = z.object({ planId: z.uuid(), expectedVersion: z.number().int().nonnegative() }).strict();
 
 export const legacyImportSchema = z.object({
-  target: targetSchema, completedIds: z.array(milestoneIdSchema).max(104), confirmed: z.literal(true),
+  target: targetSchema, completedIds: z.array(milestoneIdSchema).max(200), confirmed: z.literal(true),
 }).strict().superRefine((input, context) => {
   const country = COUNTRY_CYCLES.find((item) => item.code === input.target.countryCode);
   if (new Set(input.completedIds).size !== input.completedIds.length ||

@@ -519,6 +519,9 @@ function StepsBody({ plan }: { plan: Plan }) {
                               <span className={`steps-confidence steps-confidence-${step.confidence}`}>
                                 {CONFIDENCE_LABELS[step.confidence]}
                               </span>
+                              {step.lastCheckedAt ? (
+                                <span className="steps-checked">Last checked {formatPlanDate(step.lastCheckedAt)}</span>
+                              ) : null}
                               <a
                                 className="steps-underline"
                                 href={step.source}

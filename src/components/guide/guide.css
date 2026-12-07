@@ -167,6 +167,8 @@
   text-underline-offset: 0.2em;
 }
 
+.guide-checked { color: var(--color-ink-soft); }
+
 .guide-confidence {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;

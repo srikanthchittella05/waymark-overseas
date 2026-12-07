@@ -61,6 +61,9 @@ function Source({ step }: { step: PlanStep }) {
   return (
     <p className="ps-source">
       <span className="ps-confidence">Confidence: {CONFIDENCE_LABELS[step.confidence]}</span>
+      {step.lastCheckedAt ? (
+        <span className="ps-checked">Last checked: {formatPlanDate(step.lastCheckedAt)}</span>
+      ) : null}
       <a href={step.source} title={step.source} aria-label={`The official source for ${step.title}`}>The official source <span aria-hidden="true">↗</span></a>
     </p>
   );

@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { useMotionPreferences } from "@/components/providers/MotionProvider";
 import type { PlanStep } from "@/lib/engine/plan";
 import { CONFIDENCE_LABELS } from "@/lib/engine/plan";
+import { formatPlanDate } from "@/lib/format-date";
 import type {
   ExamOption,
   Guide,
@@ -456,6 +457,9 @@ export default function GuideSheet({
               <span className={`guide-confidence guide-confidence-${step.confidence}`}>
                 {CONFIDENCE_LABELS[step.confidence]}
               </span>
+              {step.lastCheckedAt ? (
+                <span className="guide-checked">Last checked: {formatPlanDate(step.lastCheckedAt)}</span>
+              ) : null}
               {step.source ? (
                 <a href={step.source} target="_blank" rel="noopener noreferrer">
                   The official source

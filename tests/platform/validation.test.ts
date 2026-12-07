@@ -6,12 +6,12 @@ import { announcementInputSchema, deadlineValueSchema, isCalendarDate, legacyImp
 import { assertSameOrigin, readJsonBody } from "../../src/lib/platform/http";
 import { databaseError, RequestError } from "../../src/lib/platform/errors";
 
-test("all 104 existing guides satisfy strict publication validation", async () => {
+test("all existing guides satisfy strict publication validation", async () => {
   const catalog = await buildCatalog();
-  assert.equal(catalog.guides.length, 104);
-  assert.equal(catalog.milestones.length, 104);
+  assert.equal(catalog.guides.length, catalog.milestones.length);
   assert.equal(catalog.countries.length, 7);
   assert.equal(catalog.intakes.length, 28);
+  assert.ok(catalog.milestones.length >= 104);
 });
 
 test("date validation rejects normalized impossible dates", () => {

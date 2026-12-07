@@ -835,6 +835,9 @@ export default function RouteGraph({
                           {CONFIDENCE_LABELS[selected.confidence]}.
                         </span>{" "}
                         {CONFIDENCE_NOTE[selected.confidence]}
+                        {selected.lastCheckedAt ? (
+                          <> Last checked {formatPlanDate(selected.lastCheckedAt)}.</>
+                        ) : null}
                       </p>
                       <a
                         className="rt-trust-source"

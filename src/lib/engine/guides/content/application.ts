@@ -932,6 +932,125 @@ export const APPLICATION: Record<string, GuideContent> = {
     },
   },
 
+  "de-uni-assist-vpd": {
+    archetype: "application",
+    intro:
+      "uni-assist is not universal in Germany, but when a programme requires it, it becomes a gate before the university application is complete. Some universities ask for a Preliminary Review Documentation (VPD); others need a full uni-assist application. The key is to confirm the exact requirement on the programme page and build in processing time without assuming a fixed date.",
+    sections: {
+      routes: {
+        body:
+          "The route depends on the programme: direct university portal, uni-assist full application, or uni-assist VPD plus a separate university application. Treat this as programme-specific, not country-universal.",
+        points: [
+          "Check the programme's admissions page first: it tells you whether uni-assist is required and whether you need a VPD or a full application.",
+          "A VPD is a preliminary review document from uni-assist; it does not replace the university application unless the university explicitly says so.",
+          "If uni-assist is not required, apply directly through the university portal and keep proof of the requirement check.",
+          "For capped/centralised or special programmes, follow the programme's stated route even if other German programmes use uni-assist.",
+        ],
+        callout: {
+          tone: "watch",
+          title: "VPD is not the application",
+          body: "Many applicants submit to uni-assist and assume they are done. Unless the university says otherwise, you still need to submit the university application by its own deadline.",
+        },
+      },
+      timeline: {
+        body:
+          "uni-assist processing time varies. Build buffer before the university deadline and before any visa-dependent steps.",
+        roadmap: [
+          {
+            label: "As soon as shortlist is set",
+            title: "Confirm the route",
+            goal: "Know for each programme whether uni-assist/VPD is required.",
+            hours: "1 to 2 hours",
+            focus: [
+              "Check each programme admissions page and record portal, deadline, and whether uni-assist/VPD is required.",
+              "Create a uni-assist account only if needed, and select the correct university/programme type.",
+              "Identify required documents and certified translations early.",
+            ],
+            checkpoint: "A programme-by-programme table showing direct vs uni-assist vs VPD route.",
+          },
+          {
+            label: "Before university deadline",
+            title: "Submit and track",
+            goal: "uni-assist submission/VPD request complete with time to fix issues.",
+            hours: "2 to 4 hours a week as needed",
+            focus: [
+              "Upload complete documents and pay any uni-assist handling fees.",
+              "Respond quickly to uni-assist queries or missing-document requests.",
+              "Download the VPD when issued and submit it to the university portal as required.",
+            ],
+            checkpoint: "VPD received or uni-assist application complete, and university application submitted.",
+          },
+        ],
+      },
+      checklist: {
+        body:
+          "The exact document list is programme-specific, but most uni-assist/VPD files need clean, complete academic records.",
+        points: [
+          "Passport/ID as required by uni-assist.",
+          "Secondary and university transcripts/certificates, with certified translations where required.",
+          "Degree certificate or proof of expected graduation, if applicable.",
+          "Course descriptions/syllabus documents if the university requests them for equivalence checks.",
+          "Proof of language test or other programme-specific documents, if required.",
+        ],
+      },
+      essays: {
+        body:
+          "uni-assist/VPD is usually a document evaluation process, not an essay evaluation. The motivation letter and programme-specific essays are normally assessed by the university, not by uni-assist.",
+        points: [
+          "Do not expect uni-assist to evaluate your motivation letter unless the programme explicitly routes it that way.",
+          "Keep your CV, motivation letter, and transcripts consistent; universities may read them alongside the VPD.",
+          "If a programme asks for subject-specific explanations, put them in the university application where requested.",
+        ],
+      },
+      traps: {
+        body:
+          "Most uni-assist problems are timing and routing errors, not complex eligibility mysteries.",
+        points: [
+          "Assuming every German programme uses uni-assist - many do not.",
+          "Submitting a VPD but forgetting the actual university application.",
+          "Applying for the wrong VPD type (Bachelor vs Master) or wrong university selection.",
+          "Waiting too late because uni-assist processing time is variable.",
+          "Uploading incomplete or uncertified translations where required.",
+        ],
+      },
+      resources: {
+        body:
+          "Use uni-assist for the process and the university admissions page for the final requirement.",
+        resources: [
+          {
+            title: "uni-assist: VPD (preliminary review documentation)",
+            kind: "official",
+            url: "https://www.uni-assist.de/en/how-to-apply/plan-your-application/vpd",
+            why: "Official explanation of what a VPD is, how to apply, and that you still need to apply to the university.",
+            free: true,
+            verifiedOn: V,
+          },
+          {
+            title: "uni-assist: Plan your application",
+            kind: "official",
+            url: "https://www.uni-assist.de/en/how-to-apply/plan-your-application/",
+            why: "Official overview of uni-assist procedures, including standard and VPD routes.",
+            free: true,
+            verifiedOn: V,
+          },
+          {
+            title: "Make it in Germany: Studying in Germany",
+            kind: "official",
+            url: "https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany",
+            why: "Official overview of the German study pathway; use alongside programme-specific uni-assist requirements.",
+            free: true,
+            verifiedOn: V,
+          },
+        ],
+        callout: {
+          tone: "good",
+          title: "How we choose",
+          body: "We prioritize uni-assist and official German sources. The programme admissions page remains the final authority for whether uni-assist/VPD is required.",
+        },
+      },
+    },
+  },
+
   "de-app-submit": {
     archetype: "application",
     intro:

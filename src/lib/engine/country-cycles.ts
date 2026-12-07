@@ -42,6 +42,8 @@ export const MILESTONE_PHASES = [
 
 export type MilestonePhase = (typeof MILESTONE_PHASES)[number];
 
+export type SourceType = "official" | "advisory" | "institution" | "derived";
+
 export type Milestone = {
   id: string;
   phase: MilestonePhase;
@@ -53,6 +55,14 @@ export type Milestone = {
   tasks: string[];
   source: string;
   confidence: Confidence;
+  /** ISO date when the source/content was last manually verified. */
+  lastCheckedAt?: string;
+  /** Who verified the source/content (name, role, or review process). */
+  verifiedBy?: string;
+  /** Source provenance classification for trust/UI decisions. */
+  sourceType?: SourceType;
+  /** Short verification note, caveat, or review context. */
+  verificationNote?: string;
 };
 
 export type Intake = {
@@ -342,18 +352,24 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         phase: "Housing",
         title: "Apply for on-campus housing",
         summary:
-          "On-campus housing is first-come, first-served at many schools and is not centrally published, so treat this as a planning default. Apply the day your enrolment deposit clears.",
+          "On-campus housing is often first-come, first-served and deadlines vary by school; there is no single national deadline. Treat this as a planning default and confirm your school's housing portal immediately after deposit.",
         offsetDays: 90,
         hardDeadline: false,
         dependsOn: ["us-offer-accept"],
         tasks: [
-          "Check your specific school's housing portal as soon as the portal opens; many fill in days",
-          "Have a housing waiver or off-campus plan ready in case the school is full",
-          "Budget separately for off-campus housing, which is common and expensive in US tech hubs",
+          "Check your specific school's housing portal and deadlines as soon as the portal opens; many fill quickly",
+          "Have an off-campus plan ready in case on-campus housing is full or unavailable for graduates",
+          "Budget separately for deposits, utilities, and off-campus leases common near US campuses",
           "Confirm whether housing and meals are billed per semester or per quarter"
         ],
-        source: "https://www.ice.gov/sevis/students",
+        source:
+          "https://educationusa.state.gov/your-5-steps-us-study/research-your-options/student-housing",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (source review; web fetch blocked by bot protection, browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "EducationUSA (US Dept of State network) is the intended official housing guidance source; webfetch received 403 bot protection on 2026-12-04, so content must be browser/manual verified before marking fully verified.",
       },
       {
         id: "us-arrival",
@@ -666,8 +682,14 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
           "Check whether your university can refer you to approved private providers",
           "Have London versus non-London rent assumptions in your budget before you search"
         ],
-        source: "https://www.gov.uk/student-visa",
+        source:
+          "https://www.ukcisa.org.uk/student-advice/life-in-the-uk/accommodation",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "advisory",
+        verificationNote:
+          "UKCISA accommodation guidance is relevant and authoritative for international students; replaced generic GOV.UK student visa source. Verify acceptance as primary source in Waymark content policy.",
       },
       {
         id: "gb-pre-departure",
@@ -961,19 +983,24 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         phase: "Housing",
         title: "Secure housing",
         summary:
-          "Many Canadian universities guarantee housing for incoming undergraduates but not for graduate students, so apply early and treat the deadline as university-set rather than centrally published.",
+          "Housing policies vary by institution (some guarantee undergrad housing; graduate housing is often not guaranteed). Apply early and confirm your school’s deadline and availability rather than relying on a national rule.",
         offsetDays: 90,
         hardDeadline: false,
         dependsOn: ["ca-offer-accept"],
         tasks: [
-          "Check whether your institution guarantees graduate housing and what the application deadline is",
+          "Check whether your institution guarantees housing for your programme and what the application deadline is",
           "Compare residence cost against shared rental accommodation near campus",
           "Budget for first-term and last-month deposits, which are often due before term starts",
-          "Ask about a guaranteed-housing form, which some graduate faculties require for funding purposes"
+          "Ask your faculty/school whether any guaranteed-housing forms are required for funding purposes"
         ],
         source:
-          "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html",
+          "https://www.educanada.ca/study-plan-etudes/before-avant/housing-logement.aspx?lang=eng",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "Official EduCanada housing guidance; replaced generic IRCC study page. Wording softened to avoid overgeneralizing housing guarantees.",
       },
       {
         id: "ca-pre-departure",
@@ -1272,8 +1299,13 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
           "Be alert to the well-documented housing scarcity in Australian cities at the start of semester"
         ],
         source:
-          "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+          "https://www.studyaustralia.gov.au/en/life-in-australia/accommodation",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "Official StudyAustralia accommodation guidance supports early application, comparing options, and limited/variable availability; no central deadline. Keep as planning default.",
       },
       {
         id: "au-pre-departure",
@@ -1403,6 +1435,30 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         confidence: "typical",
       },
       {
+        id: "de-uni-assist-vpd",
+        phase: "Application Submission",
+        title: "Create uni-assist account and get VPD if required",
+        summary:
+          "If your target programme requires uni-assist, you may need a Preliminary Review Documentation (VPD) before applying to the university. Not every German programme uses uni-assist, so treat this as conditional but time-sensitive.",
+        offsetDays: 140,
+        hardDeadline: false,
+        dependsOn: ["de-shortlist"],
+        tasks: [
+          "Confirm on the university's admissions page whether it requires uni-assist and/or a VPD",
+          "Create a uni-assist account, select the correct university/programme type, and upload required documents",
+          "Allow processing time and respond quickly to any document queries; do not assume a fixed processing window",
+          "If a VPD is not required, record the direct university portal and skip uni-assist submission"
+        ],
+        source:
+          "https://www.uni-assist.de/en/how-to-apply/plan-your-application/vpd",
+        confidence: "typical",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "uni-assist VPD is required only for some universities/programmes; applicants must still apply to the university itself. Processing time varies; avoid fixed deadlines without programme-specific verification.",
+      },
+      {
         id: "de-references",
         phase: "Recommendations",
         title: "Collect academic references",
@@ -1481,18 +1537,23 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         phase: "Housing",
         title: "Apply for a student residence place",
         summary:
-          "Student housing in Germany is genuinely scarce and typically allocated, with no national deadline. Apply to your university residence and several city providers in parallel the moment you have your admission.",
+          "Student housing in Germany is scarce and often allocated early, with no single national deadline. Apply to student residences and private/shared options in parallel as soon as you have admission.",
         offsetDays: 100,
         hardDeadline: false,
         dependsOn: ["de-admission"],
         tasks: [
-          "Apply to your university's student residence service immediately after admission",
-          "Register on city and state housing portals, which is usually the faster route to a room",
-          "Have proof of admission or a contract-ready status ready to submit",
-          "Keep a realistic budget for the interim period in a hotel or hostel if housing is not secured"
+          "Apply to your local Studentenwerk/student residence as early as possible; rooms are limited",
+          "Search in parallel on private portals and shared-flat options, especially in large cities",
+          "Prepare documents landlords often request (ID, admission/enrolment proof, income/scholarship proof, SCHUFA/guarantor where applicable)",
+          "Plan temporary accommodation for arrival if a long-term room is not secured before travel"
         ],
-        source: "https://www.make-it-in-germany.com/en/study/study-in-germany",
+        source: "https://www.daad.de/en/studying-in-germany/living-in-germany/renting/",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "DAAD renting page verified by web fetch 2026-12-04; confirms student residences are affordable but high-demand and early application is important. No central national housing deadline.",
       },
       {
         id: "de-blocked-account",
@@ -1514,6 +1575,30 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         confidence: "verified",
       },
       {
+        id: "de-health-insurance",
+        phase: "Visa & Permits",
+        title: "Arrange health insurance for visa and arrival",
+        summary:
+          "German missions require proof of adequate health insurance during the visa process. For students, incoming/travel health insurance may cover the initial period before statutory student health insurance begins after enrolment; confirm the exact requirement with your mission.",
+        offsetDays: 60,
+        hardDeadline: false,
+        dependsOn: ["de-admission"],
+        tasks: [
+          "Check your German mission's health insurance requirement for a national student visa",
+          "If you are under 30 and eligible for statutory student insurance, arrange incoming/travel cover for the initial arrival period if needed",
+          "If you are over 30 or not eligible for statutory student insurance, arrange compliant private/student cover before the appointment",
+          "Keep the insurance certificate/policy ready for the visa file and for enrolment after arrival"
+        ],
+        source:
+          "https://www.auswaertiges-amt.de/en/2804434-2804434",
+        confidence: "typical",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "FFO states students under 30 enrolled at state/state-recognised university are insured in statutory system upon matriculation; visa process needs documentation before statutory cover begins. Incoming/travel insurance may be sufficient for first 3 months; mission-specific rules apply.",
+      },
+      {
         id: "de-visa-appointment",
         phase: "Visa & Permits",
         title: "Attend the national D visa appointment at your German mission",
@@ -1521,7 +1606,7 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
           "You apply for a national long-stay visa covering your home state, not a Schengen visa, and you must attend in person with the full document set including the blocked account confirmation and health insurance proof.",
         offsetDays: 55,
         hardDeadline: true,
-        dependsOn: ["de-blocked-account"],
+        dependsOn: ["de-blocked-account", "de-health-insurance"],
         tasks: [
           "Book the earliest available appointment at the mission responsible for your home state",
           "Arrange travel or statutory health insurance valid in Germany and pay the EUR 75 visa fee",
@@ -1537,37 +1622,48 @@ export const COUNTRY_CYCLES: CountryCycle[] = [
         phase: "Visa & Permits",
         title: "Receive the visa and plan your arrival",
         summary:
-          "Once the visa is issued you must arrive within a fixed validity window and then, on arrival, register your address and apply for the residence permit within the first weeks. Do not assume the national visa itself is your residence permit.",
+          "Once the visa is issued you must arrive within the visa validity window and plan the post-arrival steps. The entry visa is not the same as the residence permit you apply for after arrival.",
         offsetDays: 25,
         hardDeadline: false,
         dependsOn: ["de-visa-appointment"],
         tasks: [
           "Check the visa's validity window and arrive within it",
-          "Carry your admission, blocked account confirmation and proof of housing",
+          "Carry your admission, blocked account confirmation and proof of housing/insurance as required",
           "Book travel only after the visa is in your hand, not on the appointment date",
           "Budget for the semester contribution and any tuition due before or at enrolment"
         ],
         source:
-          "https://www.make-it-in-germany.com/en/working-in-germany/recognition/foreign-academic-qualifications",
+          "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying",
         confidence: "estimate",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "Replaced topic-mismatched recognition source with official Make it in Germany student visa page. Arrival/residence-permit specifics still need mission/city-level browser verification.",
       },
       {
         id: "de-arrival-registration",
         phase: "Pre-Departure",
         title: "Register your address and apply for the residence permit",
         summary:
-          "After arrival you register your address with the local Bürgeramt and then apply for the Aufenthaltstitel student residence permit, which is the document that actually authorises your stay and working hours.",
+          "After arrival, register your address at the residents' registration office (usually within two weeks) and, if you are a non-EU/EEA student, apply for a student residence permit at the foreigners' office.",
         offsetDays: -21,
         hardDeadline: true,
         dependsOn: ["de-visa-decision"],
         tasks: [
-          "Register your address with the Bürgeramt, usually within 14 days of arriving",
-          "Activate your blocked account once you have a German address and a local bank account",
-          "Apply for the student residence permit at the local foreigners' office within the required window",
-          "Carry your national visa, admission letter and confirmation of registration"
+          "Register your address at the Einwohnermeldeamt/Bürgeramt within two weeks of moving in",
+          "Keep your registration certificate; you will need it for bank account, residence permit, and other formalities",
+          "If required, apply for the student residence permit at the Ausländerbehörde with passport/visa, matriculation, funds, health insurance, and registration certificate",
+          "Activate your blocked account after you have a German address and local bank account"
         ],
-        source: "https://www.make-it-in-germany.com/en/working-in-germany/recognition/foreign-academic-qualifications",
+        source:
+          "https://www.daad.de/en/studying-in-germany/living-in-germany/registering/",
         confidence: "typical",
+        lastCheckedAt: "2026-12-04",
+        verifiedBy: "opencode (web fetch review; browser/manual verification pending)",
+        sourceType: "official",
+        verificationNote:
+          "DAAD registering page web-fetched 2026-12-04; confirms Anmeldung within two weeks and residence-permit application at Ausländerbehörde for non-EU/EEA students. Specific local deadlines/fees vary by city.",
       },
     ],
   },

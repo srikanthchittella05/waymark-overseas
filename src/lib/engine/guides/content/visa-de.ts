@@ -177,6 +177,108 @@ export const VISA_DE: Record<string, GuideContent> = {
     },
   },
 
+  "de-health-insurance": {
+    archetype: "visa",
+    intro:
+      "Health insurance is part of the German student visa file and part of arrival/enrolment. The requirement is not one-size-fits-all: missions check that you have adequate cover for the visa period, while students enrolled at German universities usually move into statutory student health insurance once eligible. Treat the mission's checklist as the deciding source.",
+    sections: {
+      route: {
+        body:
+          "For a German student visa, you need to show adequate health insurance before the mission issues the visa. For many students under 30, incoming or travel health insurance can bridge the initial period until statutory student health insurance starts after enrolment; older students or those not eligible for statutory cover usually need compliant private cover.",
+        points: [
+          "Check the exact health insurance requirement on the German mission responsible for your place of residence before buying a policy.",
+          "Incoming/travel health insurance may be sufficient for the visa process in some student cases, but it must be valid in Germany and cover the required period.",
+          "Statutory student health insurance generally begins with enrolment/eligibility, not at the visa appointment.",
+          "If you are over 30 or not eligible for statutory student insurance, plan for private student health insurance that meets mission requirements.",
+        ],
+        callout: {
+          tone: "watch",
+          title: "Mission checklist wins",
+          body: "Health insurance is mission-sensitive. A policy that looks plausible is not enough if it does not match the specific visa checklist for your mission and your student status.",
+        },
+      },
+      documents: {
+        body:
+          "Carry proof that is easy for the mission to assess: policy certificate, coverage period, territory (Germany/Schengen as required), and confirmation it meets the visa category's requirements.",
+        points: [
+          "Insurance certificate/policy confirmation showing your name, coverage dates, and scope of cover.",
+          "Proof of statutory student insurance eligibility or enrolment-related documentation if applicable later, but do not assume it replaces visa-stage proof unless the mission says so.",
+          "If using private insurance, keep the policy terms showing outpatient/inpatient/emergency coverage as required by the mission.",
+          "Keep digital and printed copies in the same visa file as your blocked account, admission, and passport documents.",
+        ],
+      },
+      appointments: {
+        body:
+          "Health insurance is usually checked as part of the visa document review, not as a separate appointment. The failure mode is arriving at the appointment with a policy that starts too late, ends too early, or is the wrong type.",
+        points: [
+          "Buy or confirm insurance before booking a visa appointment you cannot attend with a complete file.",
+          "If the mission asks for a specific format or wording, get that from the insurer before the appointment.",
+          "If your travel date changes, update the policy dates so the certificate matches your actual arrival window.",
+        ],
+      },
+      money: {
+        body:
+          "Insurance is a separate cost from the blocked account. A blocked account proves living costs; it does not replace required health insurance.",
+        points: [
+          "Budget for incoming/travel insurance during the visa/arrival gap and student health insurance after enrolment.",
+          "Do not assume the cheapest travel policy is acceptable for a national student visa.",
+          "Keep receipts and policy confirmations; some insurers refund or adjust if start dates change before activation.",
+        ],
+      },
+      rules: {
+        body:
+          "The common mistakes are category mistakes: travel policy used where long-term compliant cover is required, or statutory insurance assumed before eligibility begins.",
+        points: [
+          "A blocked account does not substitute for health insurance.",
+          "Travel health insurance may be a bridge, not always the full-study solution.",
+          "Students over 30 are often not eligible for statutory student insurance and need to plan private cover early.",
+          "Always verify the mission-specific requirement; do not rely on another applicant's experience.",
+        ],
+      },
+      timing: {
+        body:
+          "Arrange insurance early enough that the certificate is available before your visa appointment and valid through your arrival period.",
+        points: [
+          "Confirm insurance requirements when you receive admission and before visa appointment booking.",
+          "Align policy start date with your intended travel/visa validity window.",
+          "After arrival and enrolment, switch or activate the appropriate student health insurance promptly.",
+        ],
+        callout: {
+          tone: "good",
+          title: "Bridge, then settle",
+          body: "Think in two phases: cover the visa/arrival gap correctly, then move into the right long-term student health insurance once you are eligible in Germany.",
+        },
+      },
+      resources: {
+        body:
+          "Use official German sources for the baseline, then confirm the final requirement with the mission handling your application.",
+        resources: [
+          {
+            title: "Federal Foreign Office: Health insurance cover for national visas",
+            kind: "official",
+            url: "https://www.auswaertiges-amt.de/en/2804434-2804434",
+            why: "Explains when incoming/travel insurance may be sufficient for student visa applicants and when private/statutory cover applies.",
+            free: true,
+            verifiedOn: "2026-12-04",
+          },
+          {
+            title: "DAAD: Healthcare and Health Insurance",
+            kind: "official",
+            url: "https://www.daad.de/en/studying-in-germany/living-in-germany/health-insurance/",
+            why: "Official DAAD overview of statutory/private insurance, student eligibility, and what to arrange before and after arrival.",
+            free: true,
+            verifiedOn: "2026-12-04",
+          },
+        ],
+        callout: {
+          tone: "good",
+          title: "How we choose",
+          body: "We prioritize official German sources and mission requirements. Insurance rules vary by status and mission; confirm the checklist that applies to you.",
+        },
+      },
+    },
+  },
+
   "de-visa-appointment": {
     archetype: "visa",
     intro:
